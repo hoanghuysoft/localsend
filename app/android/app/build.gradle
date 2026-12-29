@@ -41,7 +41,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "org.localsend.localsend_app"
+        applicationId "com.techfox.papersend"
         // You can update the following values to match your application needs.
         // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-build-configuration.
         minSdkVersion flutter.minSdkVersion
@@ -50,11 +50,13 @@ android {
         versionName flutterVersionName
     }
 
+    def keystorePropertiesFile = rootProject.file('key.properties')
+    def hasReleaseKeystore = keystorePropertiesFile.exists()
+
     signingConfigs {
         release {
             def keystoreProperties = new Properties()
-            def keystorePropertiesFile = rootProject.file('key.properties')
-            if (keystorePropertiesFile.exists()) {
+            if (hasReleaseKeystore) {
                 keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
             }
 
@@ -67,7 +69,7 @@ android {
 
     buildTypes {
         release {
-            signingConfig signingConfigs.release
+            signingConfig hasReleaseKeystore ? signingConfigs.release : signingConfigs.debug
         }
         debug {
             applicationIdSuffix ".debug"
